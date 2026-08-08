@@ -132,8 +132,8 @@ LOGIN_REDIRECT_URL = '/orders/'
 LOGOUT_REDIRECT_URL = '/login/'
 LOGIN_URL = '/login/'
 
-ANTHROPIC_API_KEY=config("ANTHROPIC_API_KEY")
-ANTHROPIC_MODEL=config("ANTHROPIC_MODEL")
+OLLAMA_BASE_URL=config("OLLAMA_BASE_URL", default="http://localhost:11434")
+OLLAMA_MODEL=config("OLLAMA_MODEL", default="mistral:7b")
 
 
 STATICFILES_STORAGE = 'whitenoise.storage.StaticFilesStorage'

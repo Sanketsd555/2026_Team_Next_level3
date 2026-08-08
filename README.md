@@ -32,7 +32,7 @@ and escalation stream in real time.
 
 - Python 3.14
 - Django 6.0
-- Anthropic Claude API
+- Ollama (local LLM) — no API key needed
 - ChromaDB (RAG / Vector Database)
 - MySQL
 - Server Sent Events (SSE)
@@ -64,9 +64,9 @@ RAG, dashboard, SSE streaming, and full deployment.
 ### 1. Create a Project Folder and Clone the Repo
 
 ```bash
-mkdir coolbreeze-ai
-cd coolbreeze-ai
-git clone https://github.com/dev-rathankumar/coolbreeze-ai-public.git .
+mkdir nexora-ai
+cd nexora-ai
+git clone https://github.com/dev-rathankumar/nexora-ai-public.git .
 ```
 
 ### 2. Create and Activate Virtual Environment
@@ -97,15 +97,15 @@ Create a file called `.env` in the project root and add the following:
 SECRET_KEY=your-secret-key-here
 DEBUG=True
 
-ANTHROPIC_API_KEY=your-anthropic-api-key
-ANTHROPIC_MODEL=claude-sonnet-4-6
+OLLAMA_BASE_URL=http://localhost:11434
+OLLAMA_MODEL=mistral:7b
 
 ALLOWED_HOSTS=127.0.0.1,localhost
 ```
 
-> **Note:** You'll need an Anthropic API key to run the AI agents.
-> New accounts may receive $5 free credits — enough to fully explore this project.
-> Get your key at [console.anthropic.com](https://console.anthropic.com)
+> **Note:** This project runs on a local **Ollama** model — no API key needed.
+> Install [Ollama](https://ollama.com), pull a model (`ollama pull mistral:7b`),
+> and keep the Ollama app running while the server is up.
 
 
 ### 5. Run Migrations
@@ -154,8 +154,8 @@ Admin Panel:        http://127.0.0.1:8000/admin/
 
 | Username | Password | Role |
 |----------|----------|------|
-| techwithrathan | techwithrathan | Customer |
-| fraud_test | techwithrathan | Test fraud detection |
+| sanketsd | sanketsd | Customer |
+| fraud_test | sanketsd | Test fraud detection |
 | admin | your superuser password | Staff dashboard |
 
 ---
@@ -164,8 +164,8 @@ Admin Panel:        http://127.0.0.1:8000/admin/
 
 **ChromaDB downloads embedding model on first run (~79MB) — this is normal.**
 
-**Anthropic API error?**
-Make sure your `ANTHROPIC_API_KEY` is valid and has available credits.
+**Ollama not responding?**
+Make sure the Ollama app is running and the model in `OLLAMA_MODEL` is pulled (`ollama list`).
 
 **Demo data not loading?**
 Make sure you ran `python manage.py migrate` before `loaddata`.

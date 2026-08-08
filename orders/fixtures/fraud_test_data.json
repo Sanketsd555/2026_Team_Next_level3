@@ -23,7 +23,7 @@
     "fields": {
       "user": 5,
       "product": 1,
-      "product_name": "CoolBreeze 1.5 Ton 5 Star Inverter Split AC",
+      "product_name": "Nexora 1.5 Ton 5 Star Inverter Split AC",
       "amount": "42999.00",
       "status": "delivered",
       "carrier": "BlueDart",
@@ -39,7 +39,7 @@
     "fields": {
       "user": 5,
       "product": 2,
-      "product_name": "CoolBreeze 1.5 Ton 3 Star Split AC",
+      "product_name": "Nexora 1.5 Ton 3 Star Split AC",
       "amount": "34999.00",
       "status": "delivered",
       "carrier": "Delhivery",
@@ -55,7 +55,7 @@
     "fields": {
       "user": 5,
       "product": 3,
-      "product_name": "CoolBreeze 2 Ton 3 Star Split AC",
+      "product_name": "Nexora 2 Ton 3 Star Split AC",
       "amount": "45999.00",
       "status": "delivered",
       "carrier": "BlueDart",
@@ -71,7 +71,7 @@
     "fields": {
       "user": 5,
       "product": 4,
-      "product_name": "CoolBreeze 1 Ton 5 Star Inverter Split AC",
+      "product_name": "Nexora 1 Ton 5 Star Inverter Split AC",
       "amount": "38999.00",
       "status": "delivered",
       "carrier": "Ekart",
@@ -87,7 +87,7 @@
     "fields": {
       "user": 5,
       "product": 5,
-      "product_name": "CoolBreeze 2 Ton 5 Star Inverter Cassette AC",
+      "product_name": "Nexora 2 Ton 5 Star Inverter Cassette AC",
       "amount": "68999.00",
       "status": "delivered",
       "carrier": "BlueDart",

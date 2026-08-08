@@ -3,7 +3,7 @@ aiohttp==3.14.1
 aiosignal==1.4.0
 annotated-doc==0.0.4
 annotated-types==0.7.0
-anthropic==0.103.1
+ollama==0.6.2
 anyio==4.13.0
 asgiref==3.11.1
 attrs==26.1.0
@@ -87,7 +87,7 @@ typing-inspection==0.4.2
 typing_extensions==4.15.0
 urllib3==2.7.0
 uvicorn==0.49.0
-uvloop==0.22.1
+uvloop==0.22.1; sys_platform != "win32"
 watchfiles==1.2.0
 websocket-client==1.9.0
 websockets==16.0

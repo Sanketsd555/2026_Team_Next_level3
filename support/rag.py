@@ -12,7 +12,7 @@ embedding_fn = DefaultEmbeddingFunction()
 
 # get or create collection - just like table in regular db
 collection = client.get_or_create_collection(
-    name="coolbreeze_docs",
+    name="nexora_docs",
     embedding_function=embedding_fn
 )
 
