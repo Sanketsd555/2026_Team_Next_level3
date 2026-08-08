@@ -232,8 +232,14 @@
 <body>
 
 <nav class="navbar d-flex align-items-center justify-content-between">
-  <span class="navbar-brand">❄️ Nexora AC</span>
+  <span class="navbar-brand">❄️ Nexora</span>
   <div class="d-flex align-items-center">
+    <a href="{% url 'store' %}" style="color:rgba(255,255,255,0.7);font-size:13px;margin-left:16px;text-decoration:none;">🛍️ Make Order</a>
+    <a href="{% url 'cart_view' %}" style="color:rgba(255,255,255,0.7);font-size:13px;margin-left:16px;text-decoration:none;">🛒 My Cart
+      {% if cart_count %}
+        <span class="badge rounded-pill" style="background:#4da86a;color:#fff;">{{ cart_count }}</span>
+      {% endif %}
+    </a>
     <span class="navbar-text">Hi, {{ request.user.first_name }}</span>
     <form method="POST" action="{% url 'logout' %}" style="display:inline;">
       {% csrf_token %}

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>My Orders — Nexora AC</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  {% load static %}
   <style>
     body {
       background: #f0f4f8;
@@ -143,8 +144,14 @@
 
 <!-- Navbar -->
 <nav class="navbar d-flex align-items-center justify-content-between">
-  <span class="navbar-brand">❄️ Nexora AC</span>
+  <span class="navbar-brand">❄️ Nexora</span>
   <div class="d-flex align-items-center">
+    <a href="{% url 'store' %}" style="color:rgba(255,255,255,0.7);font-size:13px;margin-left:16px;text-decoration:none;">🛍️ Make Order</a>
+    <a href="{% url 'cart_view' %}" style="color:rgba(255,255,255,0.7);font-size:13px;margin-left:16px;text-decoration:none;">🛒 My Cart
+      {% if cart_count %}
+        <span class="badge rounded-pill" style="background:#4da86a;color:#fff;">{{ cart_count }}</span>
+      {% endif %}
+    </a>
     <span class="navbar-text">Hi, {{ request.user.first_name }}</span>
     <form method="POST" action="{% url 'logout' %}" style="display:inline;">
       {% csrf_token %}
@@ -155,6 +162,13 @@
 
 <!-- Content -->
 <div class="container">
+
+  {% if placed_order_id %}
+  <div class="alert alert-success" style="border-radius:12px;font-size:14px;margin-top:20px;">
+    ✅ Your order has been placed successfully!
+    <a href="{% url 'order_detail' placed_order_id %}" style="text-decoration:none;font-weight:600;">View Order #{{ placed_order_id }}</a>
+  </div>
+  {% endif %}
 
   <div class="page-header">
     <h5>My Orders</h5>
